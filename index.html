@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Ани 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1, #f06292);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(180, 60, 80, 0.25);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-big {
+            font-size: 70px;
+            display: inline-block;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 15px 0 5px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #d81b60;
+            margin-bottom: 10px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .counter-section {
+            background: linear-gradient(135deg, #fff0f3, #ffe0e6);
+            border-radius: 20px;
+            padding: 18px 15px;
+            margin: 20px 0 25px;
+            border: 1px dashed #e91e63;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .counter-label {
+            font-size: 0.8em;
+            color: #c2185b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .counter-blocks {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .counter-block {
+            background: white;
+            border-radius: 15px;
+            padding: 10px 8px;
+            min-width: 55px;
+            box-shadow: 0 4px 12px rgba(233, 30, 99, 0.15);
+            border: 1px solid rgba(233, 30, 99, 0.2);
+        }
+
+        .counter-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #e91e63;
+            line-height: 1;
+        }
+
+        .counter-unit {
+            font-size: 0.65em;
+            color: #c2185b;
+            text-transform: lowercase;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .counter-colon {
+            font-size: 1.8em;
+            color: #e91e63;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .secret-btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.35);
+            margin-bottom: 10px;
+        }
+
+        .secret-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(233, 30, 99, 0.5);
+        }
+
+        .secret-btn.hidden {
+            display: none;
+        }
+
+        .secret-message {
+            display: none;
+            margin-bottom: 10px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            border-radius: 20px;
+            border: 2px dashed #e91e63;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .secret-message.show {
+            display: block;
+        }
+
+        .secret-message p {
+            color: #880e4f;
+            font-size: 1.3em;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* ===== СТИЛИ ДЛЯ МУЗЫКАЛЬНЫХ КНОПОК ===== */
+        .music-section {
+            margin: 20px 0 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff0f3, #ffe0e6);
+            border-radius: 20px;
+            border: 1px solid #f8bbd0;
+        }
+
+        .music-section h3 {
+            color: #c2185b;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .music-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .music-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 20px;
+            background: white;
+            border-radius: 50px;
+            border: 2px solid #e91e63;
+            color: #e91e63;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05em;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(233, 30, 99, 0.1);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .music-btn:hover {
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.35);
+            border-color: #e91e63;
+        }
+
+        .music-btn:active {
+            transform: translateY(0);
+        }
+
+        .music-btn.active {
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: white;
+            border-color: #e91e63;
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.35);
+        }
+
+        .music-btn .icon {
+            font-size: 1.3em;
+        }
+
+        .music-btn .badge {
+            font-size: 0.7em;
+            background: #fce4ec;
+            color: #d81b60;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 400;
+        }
+
+        .music-btn.active .badge {
+            background: rgba(255,255,255,0.3);
+            color: white;
+        }
+        /* ===== КОНЕЦ СТИЛЕЙ ===== */
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: 2px solid #e91e63;
+            background: white;
+            color: #e91e63;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: #fce4ec;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.25);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: white;
+            border-color: #e91e63;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reason-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #e91e63;
+            transition: all 0.3s;
+        }
+
+        .reason-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15);
+        }
+
+        .reason-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .reason-text {
+            color: #444;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            animation: particleFloat 8s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(105vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 1; }
+            85% { opacity: 0.8; }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 18px;
+            }
+            h1 {
+                font-size: 2.2em;
+            }
+            .tab-btn {
+                padding: 8px 12px;
+                font-size: 0.8em;
+            }
+            .counter-block {
+                min-width: 45px;
+                padding: 8px 6px;
+            }
+            .counter-number {
+                font-size: 1.4em;
+            }
+            .counter-colon {
+                font-size: 1.4em;
+            }
+            .counter-blocks {
+                gap: 6px;
+            }
+            .heart-big {
+                font-size: 55px;
+            }
+            .music-btn {
+                font-size: 0.95em;
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="card">
+            <div class="heart-big">❤️</div>
+            <h1>Аня</h1>
+            <p class="subtitle">даже за километры ты рядом</p>
+
+            <div class="counter-section">
+                <div class="counter-label">Мы вместе с 23 июля 2023</div>
+                <div class="counter-blocks">
+                    <div class="counter-block">
+                        <div class="counter-number" id="days">0</div>
+                        <div class="counter-unit">дней</div>
+                    </div>
+                    <div class="counter-colon">:</div>
+                    <div class="counter-block">
+                        <div class="counter-number" id="hours">0</div>
+                        <div class="counter-unit">часов</div>
+                    </div>
+                    <div class="counter-colon">:</div>
+                    <div class="counter-block">
+                        <div class="counter-number" id="minutes">0</div>
+                        <div class="counter-unit">минут</div>
+                    </div>
+                    <div class="counter-colon">:</div>
+                    <div class="counter-block">
+                        <div class="counter-number" id="seconds">0</div>
+                        <div class="counter-unit">секунд</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="secret-btn" id="secretBtn" onclick="showSecret()">💝 Секрет</button>
+
+            <div class="secret-message" id="secretMessage">
+                <p>Я тебя люблю и ценю 💕</p>
+            </div>
+
+            <!-- ===== БЛОК С МУЗЫКОЙ (РАБОТАЕТ!) ===== -->
+            <div class="music-section">
+                <h3>🎶 Наши песни</h3>
+                <div class="music-grid">
+                    <button class="music-btn" data-sound="0">
+                        <span class="icon">▶️</span>
+                        Кохав (Remix)
+                        <span class="badge">MP3</span>
+                    </button>
+                    <button class="music-btn" data-sound="1">
+                        <span class="icon">▶️</span>
+                        Жасмином
+                        <span class="badge">MP3</span>
+                    </button>
+                    <button class="music-btn" data-sound="2">
+                        <span class="icon">▶️</span>
+                        Останні мрії
+                        <span class="badge">MP3</span>
+                    </button>
+                </div>
+            </div>
+            <!-- ===== КОНЕЦ БЛОКА ===== -->
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(0)">1</button>
+                <button class="tab-btn" onclick="openTab(1)">2</button>
+                <button class="tab-btn" onclick="openTab(2)">3</button>
+                <button class="tab-btn" onclick="openTab(3)">4</button>
+                <button class="tab-btn" onclick="openTab(4)">5</button>
+                <button class="tab-btn" onclick="openTab(5)">6</button>
+                <button class="tab-btn" onclick="openTab(6)">7</button>
+                <button class="tab-btn" onclick="openTab(7)">8</button>
+                <button class="tab-btn" onclick="openTab(8)">9</button>
+                <button class="tab-btn" onclick="openTab(9)">10</button>
+            </div>
+
+            <div class="tab-content active" id="tab0">
+                <div class="reason-card">
+                    <div class="reason-number">1</div>
+                    <p class="reason-text">Твои сообщения — это то, ради чего я проверяю телефон по сто раз в день. Когда высвечивается твоё имя на экране, внутри всё подпрыгивает. Даже простое «привет» от тебя меняет весь день.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab1">
+                <div class="reason-card">
+                    <div class="reason-number">2</div>
+                    <p class="reason-text">Наши созвоны. Это единственное время, когда я могу услышать твой голос вживую, а не в записи. Ради этих минут я готов заканчивать дела попозже и сидеть с телефоном хоть до утра. Твой голос убирает расстояние.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab2">
+                <div class="reason-card">
+                    <div class="reason-number">3</div>
+                    <p class="reason-text">Ты не сдаёшься. Расстояние — это сложно, и многие на нашем месте уже давно бы разбежались. Но ты держишься, продолжаешь писать, звонить, ждать. Это требует сил, и я вижу, сколько ты вкладываешь в нас.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab3">
+                <div class="reason-card">
+                    <div class="reason-number">4</div>
+                    <p class="reason-text">Ты умеешь быть рядом, даже когда тебя физически нет. Иногда мне хреново, и ты чувствуешь это по переписке — начинаешь писать чаще, отправляешь дурацкие мемы, пытаешься отвлечь. И ведь работает.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab4">
+                <div class="reason-card">
+                    <div class="reason-number">5</div>
+                    <p class="reason-text">Твои голосовые сообщения. Я могу переслушивать их по несколько раз. Особенно когда ты смеёшься или рассказываешь что-то взахлёб. Это как маленький кусочек тебя, который всегда со мной.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab5">
+                <div class="reason-card">
+                    <div class="reason-number">6</div>
+                    <p class="reason-text">Наши планы. Мы постоянно говорим о том, что сделаем, когда наконец увидимся. Куда пойдём, что приготовим, какой фильм посмотрим. Эти разговоры дают ощущение, что мы строим будущее, а не просто ждём.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab6">
+                <div class="reason-card">
+                    <div class="reason-number">7</div>
+                    <p class="reason-text">Ты не ревнуешь по пустякам и не устраиваешь драм. На расстоянии это вообще отдельный вид спорта — доверять человеку, которого не видишь неделями. Но ты доверяешь, и я это дико ценю.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab7">
+                <div class="reason-card">
+                    <div class="reason-number">8</div>
+                    <p class="reason-text">Ты честно говоришь, когда скучаешь. Не делаешь вид, что тебе всё равно, не играешь в гордость. Ты можешь написать: «Скучаю, хочу к тебе», — и для меня это важнее любых красивых слов.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab8">
+                <div class="reason-card">
+                    <div class="reason-number">9</div>
+                    <p class="reason-text">Ожидание встречи. Парадокс, но это чувство — когда считаешь дни до того момента, как увидишь тебя вживую, — тоже часть наших отношений. Томительное, нервное, но такое сладкое. Ради этих встреч стоит терпеть километры.</p>
+                </div>
+            </div>
+            <div class="tab-content" id="tab9">
+                <div class="reason-card">
+                    <div class="reason-number">10</div>
+                    <p class="reason-text">Ты просто есть. Да, мы не можем обняться прямо сейчас. Да, приходится ждать. Но сам факт того, что ты у меня есть, — уже достаточно. Я знаю, что где-то там живёт человек, которому я важен. Ты для меня всё.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== СЧЁТЧИК ВРЕМЕНИ =====
+        const startDate = new Date('2023-07-23T00:00:00');
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(totalHours / 24);
+
+            const days = totalDays;
+            const hours = totalHours % 24;
+            const minutes = totalMinutes % 60;
+            const seconds = totalSeconds % 60;
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // ===== МУЗЫКАЛЬНЫЙ ПЛЕЕР (НОВЫЕ ССЫЛКИ CATBOX) =====
+        const songs = [
+            'https://files.catbox.moe/jrxyfa.mp3', // Кохав
+            'https://files.catbox.moe/53383o.mp3', // Жасмином
+            'https://files.catbox.moe/uoo2ap.mp3'  // Останні мрії
+        ];
+
+        const audio = new Audio();
+        let currentButton = null;
+
+        document.querySelectorAll('.music-btn').forEach((btn, index) => {
+            btn.addEventListener('click', function() {
+                const isSameButton = currentButton === this;
+                
+                // Если нажали на ту же кнопку — ставим на паузу
+                if (isSameButton && !audio.paused) {
+                    audio.pause();
+                    this.classList.remove('active');
+                    this.querySelector('.icon').textContent = '▶️';
+                    currentButton = null;
+                    return;
+                }
+
+                // Останавливаем всё
+                audio.pause();
+                document.querySelectorAll('.music-btn').forEach(b => {
+                    b.classList.remove('active');
+                    b.querySelector('.icon').textContent = '▶️';
+                });
+
+                // Загружаем и играем новую
+                audio.src = songs[index];
+                audio.play()
+                    .then(() => {
+                        this.classList.add('active');
+                        this.querySelector('.icon').textContent = '⏸️';
+                        currentButton = this;
+                    })
+                    .catch(error => {
+                        console.log('Ошибка воспроизведения:', error);
+                        this.querySelector('.icon').textContent = '❌';
+                        alert('Не удалось загрузить песню. Проверь интернет и попробуй снова.');
+                        setTimeout(() => {
+                            this.querySelector('.icon').textContent = '▶️';
+                        }, 2000);
+                    });
+            });
+        });
+
+        // Когда песня закончилась — сбрасываем кнопку
+        audio.addEventListener('ended', function() {
+            document.querySelectorAll('.music-btn').forEach(b => {
+                b.classList.remove('active');
+                b.querySelector('.icon').textContent = '▶️';
+            });
+            currentButton = null;
+        });
+
+        // Ошибка загрузки
+        audio.addEventListener('error', function() {
+            document.querySelectorAll('.music-btn').forEach(b => {
+                b.classList.remove('active');
+                b.querySelector('.icon').textContent = '▶️';
+            });
+            currentButton = null;
+        });
+
+        // ===== ТАБЫ =====
+        function openTab(index) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab' + index).classList.add('active');
+            document.querySelectorAll('.tab-btn')[index].classList.add('active');
+        }
+
+        function showSecret() {
+            const secret = document.getElementById('secretMessage');
+            const btn = document.getElementById('secretBtn');
+            secret.classList.add('show');
+            btn.classList.add('hidden');
+        }
+
+        let currentTab = 0;
+        const totalTabs = 10;
+
+        setInterval(() => {
+            currentTab = (currentTab + 1) % totalTabs;
+            openTab(currentTab);
+        }, 15000);
+
+        // ===== ПАРТИКЛЫ =====
+        const particlesContainer = document.getElementById('particles');
+        const emojis = ['❤️', '💕', '💖', '💗', '💝', '🌙', '✨', '🦋', '🌷', '💐', '💘', '⭐'];
+
+        function createParticle() {
+            const particle = document.createElement('span');
+            particle.className = 'particle';
+            particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 6 + 8) + 's';
+            particle.style.fontSize = (Math.random() * 18 + 16) + 'px';
+            particlesContainer.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 9000);
+        }
+
+        setInterval(createParticle, 500);
+
+        for (let i = 0; i < 6; i++) {
+            setTimeout(createParticle, i * 300);
+        }
+    </script>
+</body>
+</html>
